@@ -24,4 +24,11 @@ extern const int MAX_LED;
 extern int index_led;
 extern int led_buffer[4];
 void update7SEG(int index);
+
+//EX5=========================
+extern int hour;
+extern int minute;
+extern int second;
+void updateClockBuffer();
 #endif /* INC_SOFTWARE_TIMER_H_ */
+

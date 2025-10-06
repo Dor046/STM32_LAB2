@@ -3,3 +3,4 @@
 ../Core/Src/software_timer.c:48:6:setTimer2	1
 ../Core/Src/software_timer.c:52:6:timerRun	5
 ../Core/Src/software_timer.c:72:6:update7SEG	5
+../Core/Src/software_timer.c:100:6:updateClockBuffer	1

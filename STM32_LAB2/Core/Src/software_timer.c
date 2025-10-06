@@ -94,3 +94,15 @@ void update7SEG(int index) {
         break;
     }
 }
+
+//EX5======================
+int hour = 15, minute = 8, second = 50;
+void updateClockBuffer(){
+	led_buffer[0] =  hour / 10;   // hàng chục giờ
+    led_buffer[1] = hour % 10;   // hàng đơn vị giờ
+
+    // Hiển thị phút: 2 chữ số
+    led_buffer[2] = minute / 10; // hàng chục phút
+    led_buffer[3] = minute % 10; // hàng đơn vị phút
+
+}
