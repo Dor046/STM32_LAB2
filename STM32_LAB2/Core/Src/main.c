@@ -95,7 +95,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  setTimer1(50);
+  setTimer1(25);
   setTimer2(100);
   while (1)
   {
@@ -239,7 +239,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	timerRun();
 	//TODO
 	if (timer1_flag == 1){
-		setTimer1(50);
+		setTimer1(25);
 		update7SEG(index_led);
 	    index_led++;
 	    if (index_led >= MAX_LED) index_led = 0;

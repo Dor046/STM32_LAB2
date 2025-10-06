@@ -118,8 +118,8 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  setTimer1(50);
- 8000166:	2032      	movs	r0, #50	@ 0x32
+  setTimer1(25);
+ 8000166:	2019      	movs	r0, #25
  8000168:	f000 f928 	bl	80003bc <setTimer1>
   setTimer2(100);
  800016c:	2064      	movs	r0, #100	@ 0x64
@@ -460,8 +460,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
  8000342:	681b      	ldr	r3, [r3, #0]
  8000344:	2b01      	cmp	r3, #1
  8000346:	d115      	bne.n	8000374 <HAL_TIM_PeriodElapsedCallback+0x40>
-		setTimer1(50);
- 8000348:	2032      	movs	r0, #50	@ 0x32
+		setTimer1(25);
+ 8000348:	2019      	movs	r0, #25
  800034a:	f000 f837 	bl	80003bc <setTimer1>
 		update7SEG(index_led);
  800034e:	4b14      	ldr	r3, [pc, #80]	@ (80003a0 <HAL_TIM_PeriodElapsedCallback+0x6c>)
