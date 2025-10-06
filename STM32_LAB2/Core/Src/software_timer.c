@@ -15,14 +15,6 @@ void setTimer1(int duration){
 	timer1_counter = duration;
 	timer1_flag = 0;
 }
-void timerRun(){
-	if (timer1_counter > 0){
-		timer1_counter--;
-		if (timer1_counter <= 0){
-			timer1_flag = 1;
-		}
-	}
-}
 void display7SEG(int num){
 	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
             GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6,
@@ -46,5 +38,27 @@ void display7SEG(int num){
                                      GPIO_PIN_3|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
     default: break;
 
+	}
+}
+
+//EX2======================
+int timer2_counter = 0;
+int timer2_flag = 0;
+void setTimer2(int duration){
+	timer2_counter = duration;
+	timer2_flag = 0;
+}
+void timerRun(){
+	if (timer1_counter > 0){
+		timer1_counter--;
+		if (timer1_counter <= 0){
+			timer1_flag = 1;
+		}
+	}
+	if(timer2_counter > 0){
+		timer2_counter--;
+		if(timer2_counter <= 0){
+			timer2_flag = 1;
+		}
 	}
 }
