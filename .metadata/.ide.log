@@ -1,0 +1,48 @@
+2025-10-07 00:13:49,432 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2025-10-07 00:13:53,222 [INFO] ProjectBuilder:5496 - Time for Generating toolchain IDE Files: 4813mS.
+2025-10-07 00:13:53,223 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2025-10-07 00:13:53,225 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2025-10-07 00:13:54,232 [INFO] McuFinderGlobals:76 - Set McuFinderConnectedMode to true
+2025-10-07 00:13:54,237 [INFO] ApiDb:448 - Save user favorites file C:\Users\User/.stm32cubeide/favorites.mcus.txt: 0 item(s)
+2025-10-07 00:13:54,237 [INFO] ApiDb:452 - User favorites MCUs=[]
+2025-10-07 00:14:53,307 [INFO] NvicIntPanel:101 - NVIC parent = com.st.microxplorer.plugins.ip.nvic.MultiNvicIntPanel[,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
+2025-10-07 00:14:53,397 [INFO] NvicIntPanel:101 - NVIC parent = com.st.microxplorer.plugins.ip.nvic.MultiNvicIntPanel[,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
+2025-10-07 00:14:53,489 [INFO] NvicIntPanel:101 - NVIC parent = com.st.microxplorer.plugins.ip.nvic.MultiNvicIntPanel[,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
+2025-10-07 00:15:12,919 [INFO] NvicIntPanel:101 - NVIC parent = com.st.microxplorer.plugins.ip.nvic.MultiNvicIntPanel[,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
+2025-10-07 00:15:33,920 [INFO] NvicIntPanel:101 - NVIC parent = com.st.microxplorer.plugins.ip.nvic.MultiNvicIntPanel[,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
+2025-10-07 00:15:38,868 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 300150616 Bytes (875560960)
+2025-10-07 00:15:40,128 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 314979456 Bytes (875560960)
+2025-10-07 00:15:44,429 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 434517416 Bytes (875560960)
+2025-10-07 00:15:44,765 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: NVIC
+2025-10-07 00:15:44,765 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: SYS
+2025-10-07 00:15:44,766 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: GPIO
+2025-10-07 00:15:44,766 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: RCC
+2025-10-07 00:15:44,766 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: TIM1_8F1
+2025-10-07 00:15:44,767 [INFO] CodeGenerator:892 - code generatio: config db path: D:\down\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\
+2025-10-07 00:15:44,863 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\MXTmpFiles\license.tmp_save
+2025-10-07 00:15:45,062 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\MXTmpFiles\license.tmp
+2025-10-07 00:15:45,112 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\MXTmpFiles\gpio.tmp_save
+2025-10-07 00:15:45,268 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\MXTmpFiles\gpio.tmp
+2025-10-07 00:15:45,448 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Src\stm32f1xx_it.c_save
+2025-10-07 00:15:45,676 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\Core\Src\stm32f1xx_it.c
+2025-10-07 00:15:45,683 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Inc\stm32f1xx_it.h_save
+2025-10-07 00:15:46,945 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\Core\Inc\stm32f1xx_it.h
+2025-10-07 00:15:46,961 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Src\stm32f1xx_hal_msp.c_save
+2025-10-07 00:15:47,145 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\Core\Src\stm32f1xx_hal_msp.c
+2025-10-07 00:15:47,148 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\MXTmpFiles\system.tmp_save
+2025-10-07 00:15:47,215 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\MXTmpFiles\system.tmp
+2025-10-07 00:15:47,231 [INFO] CodeEngine:321 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Inc\stm32f1xx_hal_conf.h_save
+2025-10-07 00:15:47,368 [INFO] CodeEngine:345 - Generated code: D:\Lab2\STM32_LAB2\Core\Inc\stm32f1xx_hal_conf.h
+2025-10-07 00:15:47,400 [INFO] ApiDbMcu:532 - Load IP Config File for TIM2
+2025-10-07 00:15:47,401 [WARN] IPConfigManager:3811 - IP not found : TIM
+2025-10-07 00:15:47,401 [WARN] CodeGenerator:4259 - IP not found : null
+2025-10-07 00:15:47,412 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Inc\main.h_save
+2025-10-07 00:15:47,558 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\Core\Inc\main.h
+2025-10-07 00:15:47,561 [INFO] CodeEngine:265 - oldGeneratedFile, D:\Lab2\STM32_LAB2\Core\Src\main.c_save
+2025-10-07 00:15:47,685 [INFO] CodeEngine:289 - Generated code: D:\Lab2\STM32_LAB2\Core\Src\main.c
+2025-10-07 00:15:47,978 [INFO] ProjectBuilder:3606 - Time for Copy HAL[1] : 132mS.
+2025-10-07 00:15:47,981 [INFO] ProjectBuilder:5216 - Project Generator version: 4.7.0-B52
+2025-10-07 00:15:48,076 [INFO] ConfigFileManager:1595 - The Die is : DIE412
+2025-10-07 00:15:49,663 [INFO] ProjectBuilder:5496 - Time for Generating toolchain IDE Files: 1682mS.
+2025-10-07 00:15:49,663 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2025-10-07 00:15:49,664 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
