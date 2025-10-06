@@ -1,0 +1,91 @@
+/*
+ * software_timer.c
+ *
+ *  Created on: Oct 7, 2025
+ *      Author: User
+ */
+
+#include "software_timer.h"
+#include "main.h"
+
+//EX1======================
+int timer1_counter = 0;
+int timer1_flag = 0;
+void setTimer1(int duration){
+	timer1_counter = duration;
+	timer1_flag = 0;
+}
+void display7SEG(int num){
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
+            GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6,
+            GPIO_PIN_SET);
+	switch(num){
+	case 0: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
+            GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5, GPIO_PIN_RESET); break;
+	case 1: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1|GPIO_PIN_2, GPIO_PIN_RESET); break;
+	case 2: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_3|
+            GPIO_PIN_4|GPIO_PIN_6, GPIO_PIN_RESET); break;
+	case 3: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
+            GPIO_PIN_3|GPIO_PIN_6, GPIO_PIN_RESET); break;
+	case 4: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
+	case 5: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
+    case 6: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_2|GPIO_PIN_3|
+                                     GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
+    case 7: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2, GPIO_PIN_RESET); break;
+    case 8: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
+                                     GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
+    case 9: HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|
+                                     GPIO_PIN_3|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET); break;
+    default: break;
+
+	}
+}
+
+//EX2======================
+int timer2_counter = 0;
+int timer2_flag = 0;
+void setTimer2(int duration){
+	timer2_counter = duration;
+	timer2_flag = 0;
+}
+void timerRun(){
+	if (timer1_counter > 0){
+		timer1_counter--;
+		if (timer1_counter <= 0){
+			timer1_flag = 1;
+		}
+	}
+	if(timer2_counter > 0){
+		timer2_counter--;
+		if(timer2_counter <= 0){
+			timer2_flag = 1;
+		}
+	}
+}
+
+//EX3======================
+void update7SEG(int index) {
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_SET);
+    switch (index){
+    case 0:
+        display7SEG(led_buffer[0]);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET); // bật EN1
+        break;
+    case 1:
+        display7SEG(led_buffer[1]);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // bật EN2
+        break;
+    case 2:
+        display7SEG(led_buffer[2]);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET); // bật EN3
+        break;
+
+    case 3:
+        display7SEG(led_buffer[3]);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, GPIO_PIN_RESET); // bật EN4
+        break;
+
+    default:
+        break;
+    }
+}

@@ -235,35 +235,14 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-int currentDigit = 0;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	timerRun();
 	//TODO
 	if (timer1_flag == 1){
 		setTimer1(50);
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_SET);
-		switch (currentDigit){
-		case 0:
-			display7SEG(1);
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET);
-			currentDigit = 1;
-			break;
-		case 1:
-			display7SEG(2);
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
-			currentDigit = 2;
-			break;
-		case 2:
-			display7SEG(3);
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-			currentDigit = 3;
-			break;
-		case 3:
-			display7SEG(0);
-			HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, GPIO_PIN_RESET);
-			currentDigit = 0;
-			break;
-		}
+		update7SEG(index_led);
+	    index_led++;
+	    if (index_led >= MAX_LED) index_led = 0;
 	}
 
 	if (timer2_flag == 1){
