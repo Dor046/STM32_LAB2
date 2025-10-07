@@ -112,7 +112,6 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer0(1000);
   setTimer1(25);
-  setTimer2(100);
   while (1)
   {
 	  if (timer0_flag == 1){
@@ -129,6 +128,8 @@ int main(void)
 		  hour = 0;
 	  }
 	  updateClockBuffer();
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
+		HAL_GPIO_TogglePin(RED_GPIO_Port, RED_Pin);
 	  setTimer0(1000);
 	  }
 
@@ -277,12 +278,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 		update7SEG(index_led);
 	    index_led++;
 	    if (index_led >= MAX_LED) index_led = 0;
-	}
-
-	if (timer2_flag == 1){
-		setTimer2(100);
-		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
-		HAL_GPIO_TogglePin(RED_GPIO_Port, RED_Pin);
 	}
 }
 /* USER CODE END 4 */
