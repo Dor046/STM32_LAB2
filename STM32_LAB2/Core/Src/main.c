@@ -60,6 +60,8 @@ int timer0_counter = 0;
 int timer0_flag = 0;
 int timer3_counter = 0;
 int timer3_flag = 0;
+int timer4_counter = 0;
+int timer4_flag = 0;
 int TIMER_CYCLE = 10;
 
 void setTimer0(int duration) {
@@ -70,6 +72,11 @@ void setTimer0(int duration) {
 void setTimer3(int duration) {
 	timer3_counter = duration / TIMER_CYCLE;
 	timer3_flag = 0;
+}
+
+void setTimer4(int duration) {
+	timer4_counter = duration / TIMER_CYCLE;
+	timer4_flag = 0;
 }
 
 void timer_run_0() {
@@ -83,6 +90,80 @@ void timer_run_0() {
 		timer3_counter--;
 	if (timer3_counter <= 0)
 	timer3_flag = 1;
+	}
+
+	if (timer4_counter > 0){
+		timer4_counter--;
+	if (timer4_counter <= 0)
+	timer4_flag = 1;
+	}
+}
+//EX9============================
+const int MAX_LED_MATRIX = 8;
+int index_led_matrix = 0;
+uint8_t matrix_buffer[8] = {
+		0b00000000,
+		0b00111111,
+		0b01001000,
+		0b10001000,
+		0b10001000,
+		0b01001000,
+		0b00111111,
+		0b00000000
+};
+
+void turnOffAllMatrixColumn(){
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_2, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_3, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_10, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_11, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_12, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_13, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_14, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_15, GPIO_PIN_SET);
+}
+
+void setMatrixRowData(uint8_t data){
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, !((data >> 7) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9, !((data >> 6) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10, !((data >> 5) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_11, !((data >> 4) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, !((data >> 3) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_13, !((data >> 2) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_14, !((data >> 1) & 0x1));
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, !((data >> 0) & 0x1));
+}
+
+void updateLEDMatrix(int index){
+	turnOffAllMatrixColumn();
+	setMatrixRowData(matrix_buffer[index]);
+	switch (index){
+	case 0:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_2, RESET);
+		break;
+	case 1:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_3, RESET);
+		break;
+	case 2:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_10, RESET);
+		break;
+	case 3:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_11, RESET);
+		break;
+	case 4:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_12, RESET);
+		break;
+	case 5:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_13, RESET);
+		break;
+	case 6:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_14, RESET);
+		break;
+	case 7:
+		HAL_GPIO_WritePin(GPIOA,GPIO_PIN_15, RESET);
+		break;
+	default:
+		break;
 	}
 }
 /* USER CODE END 0 */
@@ -125,6 +206,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer0(1000);
   setTimer3(250);
+  setTimer4(10);
   while (1)
   {
 	  if (timer0_flag == 1){
@@ -145,14 +227,20 @@ int main(void)
 	  HAL_GPIO_TogglePin(RED_GPIO_Port, RED_Pin);
 	  setTimer0(1000);
 	  }
-
+//===================================
 	  if (timer3_flag == 1){
 		  setTimer3(250);
 		  update7SEG(index_led);
 		  index_led++;
 		  if (index_led >= MAX_LED) index_led = 0;
 		}
-
+//===================================
+	  if (timer4_flag == 1){
+		  setTimer4(10);
+		  updateLEDMatrix(index_led_matrix);
+		  index_led_matrix++;
+		  if (index_led_matrix >= 8) index_led_matrix = 0;
+	  	}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -258,26 +346,38 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4|RED_Pin|GPIO_PIN_6|GPIO_PIN_7
-                          |GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4|RED_Pin
+                          |GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9
+                          |GPIO_PIN_10|GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13
+                          |GPIO_PIN_14|GPIO_PIN_15, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
-                          |GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_10
+                          |GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14
+                          |GPIO_PIN_15|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5
+                          |GPIO_PIN_6|GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : PA4 RED_Pin PA6 PA7
-                           PA8 PA9 */
-  GPIO_InitStruct.Pin = GPIO_PIN_4|RED_Pin|GPIO_PIN_6|GPIO_PIN_7
-                          |GPIO_PIN_8|GPIO_PIN_9;
+  /*Configure GPIO pins : PA2 PA3 PA4 RED_Pin
+                           PA6 PA7 PA8 PA9
+                           PA10 PA11 PA12 PA13
+                           PA14 PA15 */
+  GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4|RED_Pin
+                          |GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9
+                          |GPIO_PIN_10|GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13
+                          |GPIO_PIN_14|GPIO_PIN_15;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PB0 PB1 PB2 PB3
-                           PB4 PB5 PB6 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_3
-                          |GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6;
+  /*Configure GPIO pins : PB0 PB1 PB2 PB10
+                           PB11 PB12 PB13 PB14
+                           PB15 PB3 PB4 PB5
+                           PB6 PB8 PB9 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_10
+                          |GPIO_PIN_11|GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14
+                          |GPIO_PIN_15|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5
+                          |GPIO_PIN_6|GPIO_PIN_8|GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

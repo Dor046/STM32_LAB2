@@ -476,3 +476,4 @@
 2025-10-07 14:21:29,298 [INFO] IntegrityCheckThread:103 - End integrity checks thread
 2025-10-07 14:21:41,425 [INFO] WebApp:194 - Connection lost
 2025-10-07 14:21:41,614 [INFO] WebApp:191 - Connection restablished
+2025-10-07 14:46:27,565 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
