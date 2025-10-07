@@ -166,6 +166,14 @@ void updateLEDMatrix(int index){
 		break;
 	}
 }
+
+void shiftLeftMatrix(){
+	uint8_t first_col = matrix_buffer[0];
+	for (int i = 0; i < MAX_LED_MATRIX - 1; i++){
+		matrix_buffer[i]= matrix_buffer[i+1];
+	}
+	matrix_buffer[MAX_LED_MATRIX - 1] = first_col;
+}
 /* USER CODE END 0 */
 
 /**
@@ -233,6 +241,7 @@ int main(void)
 		  update7SEG(index_led);
 		  index_led++;
 		  if (index_led >= MAX_LED) index_led = 0;
+		  shiftLeftMatrix();
 		}
 //===================================
 	  if (timer4_flag == 1){
