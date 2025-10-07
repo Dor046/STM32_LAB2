@@ -58,6 +58,8 @@ static void MX_TIM2_Init(void);
 /* USER CODE BEGIN 0 */
 int timer0_counter = 0;
 int timer0_flag = 0;
+int timer3_counter = 0;
+int timer3_flag = 0;
 int TIMER_CYCLE = 10;
 
 void setTimer0(int duration) {
@@ -65,11 +67,22 @@ void setTimer0(int duration) {
 	timer0_flag = 0;
 }
 
+void setTimer3(int duration) {
+	timer3_counter = duration / TIMER_CYCLE;
+	timer3_flag = 0;
+}
+
 void timer_run_0() {
 	if (timer0_counter > 0){
 		timer0_counter--;
 	if (timer0_counter <= 0)
 	timer0_flag = 1;
+	}
+
+	if (timer3_counter > 0){
+		timer3_counter--;
+	if (timer3_counter <= 0)
+	timer3_flag = 1;
 	}
 }
 /* USER CODE END 0 */
@@ -111,7 +124,7 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   setTimer0(1000);
-  setTimer1(25);
+  setTimer3(250);
   while (1)
   {
 	  if (timer0_flag == 1){
@@ -128,10 +141,17 @@ int main(void)
 		  hour = 0;
 	  }
 	  updateClockBuffer();
-		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
-		HAL_GPIO_TogglePin(RED_GPIO_Port, RED_Pin);
+	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
+	  HAL_GPIO_TogglePin(RED_GPIO_Port, RED_Pin);
 	  setTimer0(1000);
 	  }
+
+	  if (timer3_flag == 1){
+		  setTimer3(250);
+		  update7SEG(index_led);
+		  index_led++;
+		  if (index_led >= MAX_LED) index_led = 0;
+		}
 
     /* USER CODE END WHILE */
 
@@ -271,14 +291,6 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	timer_run_0();
-	timerRun();
-	//TODO
-	if (timer1_flag == 1){
-		setTimer1(25);
-		update7SEG(index_led);
-	    index_led++;
-	    if (index_led >= MAX_LED) index_led = 0;
-	}
 }
 /* USER CODE END 4 */
 
